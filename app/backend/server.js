@@ -7,6 +7,7 @@ require('dotenv').config();
 const app = express();
 const PORT = process.env.PORT || 8080;
 const APP_VERSION = process.env.APP_VERSION;
+const BASE_URL = process.env.BASE_URL || "http://localhost:8080";
 const client = new MongoClient(process.env.MONGODB_URI);
 const register = new promClient.Registry();
 promClient.collectDefaultMetrics({register});
@@ -37,7 +38,7 @@ app.post('/api/shorten',async(req,res)=>{
     const shortCode= crypto.randomBytes(4).toString('hex');
     await db.collection('links').insertOne({longUrl,shortCode});
     linksCreated.inc();
-    res.json({shortCode});
+    res.json({shortUrl:`${BASE_URL}/${shortCode}`});
 })
 app.get('/api/links',async(req,res)=>{
     const links = await db.collection('links').find({}).toArray();
