@@ -1,0 +1,136 @@
+/* =========================================================================
+   Linkforge — design tokens + base styles
+   Direction: understated, product-like. A neutral monochrome UI (think a real
+   settings page), hairline borders instead of heavy shadows, an ink primary
+   action, and a single calm blue accent reserved for links / focus / badges.
+   Monospace is used only where it earns its keep: the short codes and URLs.
+   ========================================================================= */
+
+:root {
+  /* Light theme — the default. Neutral grays, white surfaces. */
+  --bg: #f7f7f8;
+  --surface: #ffffff;
+  --surface-2: #f1f1f3;
+  --ink: #18181b;
+  --ink-soft: #52525b;
+  --ink-faint: #9b9ba3;
+  --border: #e6e6e9;
+  --border-strong: #d6d6db;
+
+  /* Single accent — used sparingly (links, focus ring, count badge). */
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8; /* accessible accent text on light */
+  --accent-wash: rgba(37, 99, 235, 0.08);
+
+  /* Primary action: solid ink in light, flips to near-white in dark. */
+  --btn-bg: #18181b;
+  --btn-bg-hover: #000000;
+  --btn-fg: #ffffff;
+
+  --ok: #15803d;
+  --danger: #dc2626;
+
+  --ring: var(--accent);
+  --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --radius: 10px;
+  --radius-sm: 8px;
+  --maxw: 720px;
+
+  color-scheme: light dark;
+}
+
+/* Dark theme — neutral near-black, not blue-black. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0b0d;
+    --surface: #151518;
+    --surface-2: #1e1e22;
+    --ink: #f4f4f5;
+    --ink-soft: #a1a1aa;
+    --ink-faint: #71717a;
+    --border: #272729;
+    --border-strong: #3a3a3f;
+
+    --accent: #6ea8fe;
+    --accent-strong: #8bb9ff;
+    --accent-wash: rgba(110, 168, 254, 0.14);
+
+    --btn-bg: #f4f4f5;
+    --btn-bg-hover: #ffffff;
+    --btn-fg: #121214;
+
+    --ok: #4ade80;
+    --danger: #f87171;
+
+    --ring: var(--accent);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Manual override: the toggle stamps data-theme on <html> and must win both ways. */
+:root[data-theme='light'] {
+  --bg: #f7f7f8; --surface: #ffffff; --surface-2: #f1f1f3;
+  --ink: #18181b; --ink-soft: #52525b; --ink-faint: #9b9ba3;
+  --border: #e6e6e9; --border-strong: #d6d6db;
+  --accent: #2563eb; --accent-strong: #1d4ed8; --accent-wash: rgba(37, 99, 235, 0.08);
+  --btn-bg: #18181b; --btn-bg-hover: #000000; --btn-fg: #ffffff;
+  --ok: #15803d; --danger: #dc2626;
+  --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+}
+:root[data-theme='dark'] {
+  --bg: #0b0b0d; --surface: #151518; --surface-2: #1e1e22;
+  --ink: #f4f4f5; --ink-soft: #a1a1aa; --ink-faint: #71717a;
+  --border: #272729; --border-strong: #3a3a3f;
+  --accent: #6ea8fe; --accent-strong: #8bb9ff; --accent-wash: rgba(110, 168, 254, 0.14);
+  --btn-bg: #f4f4f5; --btn-bg-hover: #ffffff; --btn-fg: #121214;
+  --ok: #4ade80; --danger: #f87171;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg); /* flat, no texture */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 { margin: 0; color: var(--ink); font-weight: 600; letter-spacing: -0.015em; }
+p { margin: 0; }
+a { color: var(--accent-strong); }
+
+/* Small, quiet section labels. */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.mono { font-family: var(--mono); }
+
+/* One consistent, visible focus ring for keyboard users everywhere. */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
