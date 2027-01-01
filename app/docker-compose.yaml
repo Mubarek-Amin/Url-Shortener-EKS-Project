@@ -1,0 +1,46 @@
+services:
+  frontend:
+    build: ./frontend
+    labels:
+    - traefik.enable=true
+    - traefik.http.routers.frontend.rule=PathPrefix('/')
+    - traefik.http.services.frontend.loadbalancer.server.port=8080
+  backend:
+    build: ./backend
+    environment:
+       MONGODB_URI: ${MONGODB_URI}
+       APP_VERSION: ${APP_VERSION}
+    depends_on:
+      - mongo
+    restart: on-failure
+    labels:
+    - traefik.enable=true
+    - traefik.http.routers.backend.rule=PathPrefix('/api')
+    - traefik.http.services.backend.loadbalancer.server.port=8080
+  traefik:
+    image: traefik:v3.3
+    container_name: traefik
+    command:
+    - --providers.file.directory=/etc/traefik/dynamic
+    - --providers.file.watch=true
+    - --entrypoints.web.address=:80
+    - --api.dashboard=true
+    - --api.insecure=true
+    ports:
+    - "80:80"
+    - "8081:8080"
+    volumes:
+      - ./traefik/dynamic.yml:/etc/traefik/dynamic/dynamic.yml:ro
+
+
+
+
+  mongo:
+    image: mongo:8
+    container_name: mongo-url
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
+    
